@@ -1,6 +1,12 @@
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router"
-
-import appCss from "@workspace/ui/globals.css?url"
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  Scripts,
+} from "@tanstack/react-router";
+import appCss from "@workspace/ui/globals.css?url";
+import { Toaster } from "sonner";
+import { ThemeProvider } from "tanstack-theme-kit";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -24,18 +30,28 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
-})
+  component: RootComponent,
+});
+
+function RootComponent() {
+  return (
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <Outlet />
+    </ThemeProvider>
+  );
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
         {children}
+        <Toaster />
         <Scripts />
       </body>
     </html>
-  )
+  );
 }
