@@ -3,6 +3,7 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
+  SidebarRail,
 } from "@workspace/ui/components/sidebar";
 import { CreditCard, LayoutDashboard, Settings, Users } from "lucide-react";
 import type { NavItem } from "./nav-main.js";
@@ -17,9 +18,9 @@ const navItems: NavItem[] = [
   { title: "Billing", to: "/dashboard/billing", icon: CreditCard },
 ];
 
-export function AppSidebar() {
+export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar>
+    <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
         <OrgSwitcher />
       </SidebarHeader>
@@ -29,6 +30,7 @@ export function AppSidebar() {
       <SidebarFooter>
         <NavUser />
       </SidebarFooter>
+      <SidebarRail />
     </Sidebar>
   );
 }

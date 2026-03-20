@@ -23,7 +23,11 @@ export function NavMain({ items }: { items: NavItem[] }) {
         <SidebarMenu>
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton asChild isActive={pathname === item.to}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.to}
+                tooltip={item.title}
+              >
                 <Link to={item.to}>
                   <item.icon />
                   <span>{item.title}</span>

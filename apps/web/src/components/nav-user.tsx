@@ -66,14 +66,16 @@ export function NavUser() {
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={<SidebarMenuButton className="h-auto py-1.5" />}
+            render={
+              <SidebarMenuButton className="aria-expanded:bg-muted" size="lg" />
+            }
           >
             <Avatar size="sm">
               <AvatarFallback>{initials}</AvatarFallback>
             </Avatar>
-            <div className="grid flex-1 text-left text-xs leading-tight">
+            <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">{user.name}</span>
-              <span className="truncate text-muted-foreground">
+              <span className="truncate text-muted-foreground text-xs">
                 {user.email}
               </span>
             </div>

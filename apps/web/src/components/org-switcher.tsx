@@ -12,13 +12,20 @@ export function OrgSwitcher() {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <SidebarMenuButton className="h-auto py-1.5">
-          <span className="flex size-6 shrink-0 items-center justify-center rounded bg-primary font-bold text-[10px] text-primary-foreground">
-            {activeOrg?.name?.[0]?.toUpperCase() ?? "?"}
-          </span>
-          <span className="truncate font-medium">
-            {activeOrg?.name ?? "Select workspace"}
-          </span>
+        <SidebarMenuButton
+          className="data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground"
+          size="lg"
+        >
+          <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+            <span className="font-bold text-sm">
+              {activeOrg?.name?.[0]?.toUpperCase() ?? "?"}
+            </span>
+          </div>
+          <div className="grid flex-1 text-left text-sm leading-tight">
+            <span className="truncate font-medium">
+              {activeOrg?.name ?? "Select workspace"}
+            </span>
+          </div>
           <ChevronsUpDown className="ml-auto" />
         </SidebarMenuButton>
       </SidebarMenuItem>

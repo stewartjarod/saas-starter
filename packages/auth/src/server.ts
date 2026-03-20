@@ -1,6 +1,7 @@
 import { passkey } from "@better-auth/passkey";
 import { stripe } from "@better-auth/stripe";
 import { db } from "@workspace/db/client";
+// biome-ignore lint/performance/noNamespaceImport: drizzle adapter requires full schema namespace
 import * as schema from "@workspace/db/schema";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
