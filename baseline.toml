@@ -1,0 +1,98 @@
+[baseline]
+name = "saas-starter"
+extends = ["ai-codegen", "react", "security"]
+
+include = ["apps/**/*", "packages/**/*"]
+exclude = [
+  "**/node_modules/**",
+  "**/dist/**",
+  "**/.output/**",
+  "**/.turbo/**",
+  "**/routeTree.gen.ts",
+]
+
+# --- Clean Architecture: Auth boundary enforcement ---
+
+[[rule]]
+id = "no-auth-internals-in-routes"
+type = "banned-import"
+severity = "error"
+packages = ["better-auth", "better-auth/plugins", "better-auth/adapters/drizzle"]
+glob = "apps/web/src/routes/**/*.{ts,tsx}"
+message = "Routes must not import better-auth directly — use @workspace/auth"
+suggest = "import { auth } from '@workspace/auth/server' or use a server function in lib/"
+
+[[rule]]
+id = "no-auth-internals-in-components"
+type = "banned-import"
+severity = "error"
+packages = ["better-auth", "better-auth/client", "better-auth/plugins", "@better-auth/stripe", "@better-auth/stripe/client", "@better-auth/passkey", "@better-auth/passkey/client"]
+glob = "apps/web/src/components/**/*.{ts,tsx}"
+message = "Components must not import better-auth directly — use @workspace/auth/client"
+suggest = "import { useSession, signIn } from '@workspace/auth/client'"
+
+# --- Clean Architecture: DB never imported in apps/web ---
+
+[[rule]]
+id = "no-db-package-in-web"
+type = "banned-pattern"
+severity = "error"
+pattern = "from [\"']@workspace/db"
+regex = true
+glob = "apps/web/src/**/*.{ts,tsx}"
+message = "apps/web must not import @workspace/db — DB access is encapsulated in @workspace/auth and domain packages"
+suggest = "Use @workspace/auth/server for auth queries, or create a domain package for business logic"
+
+[[rule]]
+id = "no-db-packages-in-web"
+type = "banned-import"
+severity = "error"
+packages = ["drizzle-orm", "@neondatabase/serverless", "pg", "postgres"]
+glob = "apps/web/src/**/*.{ts,tsx}"
+message = "apps/web must not import database packages — DB access belongs in domain packages"
+suggest = "Move DB queries to @workspace/auth or a domain package"
+
+# --- Route hygiene ---
+
+[[rule]]
+id = "no-direct-fetch-in-components"
+type = "banned-pattern"
+severity = "warning"
+pattern = "createServerFn"
+glob = "apps/web/src/components/**/*.{ts,tsx}"
+message = "Components should not define server functions — define them in lib/ and call from route loaders"
+suggest = "Move createServerFn to apps/web/src/lib/ and import it in the route file"
+
+# --- Import discipline ---
+
+[[rule]]
+id = "no-relative-package-imports"
+type = "banned-pattern"
+severity = "error"
+pattern = "from [\"']\\.\\./\\.\\./\\.\\./packages/"
+regex = true
+glob = "apps/**/*.{ts,tsx}"
+message = "Use workspace aliases (@workspace/ui, @workspace/domain) instead of relative paths to packages"
+suggest = "import { Thing } from '@workspace/ui/components/thing'"
+
+# --- Env / secrets ---
+
+[[rule]]
+id = "no-env-files-committed"
+type = "file-presence"
+severity = "error"
+required_files = ["apps/web/.env.example"]
+forbidden_files = [".env", ".env.local", ".env.production", "apps/web/.env", "apps/web/.env.local", "apps/web/.env.production"]
+message = "Never commit .env files — use .env.example as a template"
+
+# --- Project structure ---
+
+[[rule]]
+id = "no-barrel-exports"
+type = "banned-pattern"
+severity = "warning"
+pattern = "export \\* from"
+regex = true
+glob = "apps/**/*.{ts,tsx}"
+message = "Avoid barrel re-exports in app code — they hurt tree-shaking and make dependencies opaque"
+suggest = "Import directly from the source module"

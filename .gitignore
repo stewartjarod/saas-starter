@@ -32,3 +32,8 @@ npm-debug.log*
 # Misc
 .DS_Store
 *.pem
+.zed
+
+
+# Claude
+.claude/sdlc
