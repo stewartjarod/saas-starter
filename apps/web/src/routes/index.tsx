@@ -1,19 +1,34 @@
-import { createFileRoute } from "@tanstack/react-router"
-import { Button } from "@workspace/ui/components/button"
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { Button } from "@workspace/ui/components/button";
+import { getSession } from "../lib/auth.functions.js";
 
-export const Route = createFileRoute("/")({ component: App })
+export const Route = createFileRoute("/")({
+  beforeLoad: async () => {
+    const session = await getSession();
+    if (session) {
+      throw redirect({ to: "/dashboard" });
+    }
+  },
+  component: LandingPage,
+});
 
-function App() {
+function LandingPage() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <div className="flex min-h-svh items-center justify-center p-6">
+      <div className="space-y-6 text-center">
+        <h1 className="font-bold text-2xl">SaaS Starter</h1>
+        <p className="text-muted-foreground text-sm">
+          Authentication, organizations, and billing — ready to go.
+        </p>
+        <div className="flex justify-center gap-3">
+          <Button asChild>
+            <Link to="/login">Sign in</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/signup">Sign up</Link>
+          </Button>
         </div>
       </div>
     </div>
-  )
+  );
 }
