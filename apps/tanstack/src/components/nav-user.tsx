@@ -1,6 +1,10 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { signOut, useSession } from "@workspace/auth/client";
-import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@workspace/ui/components/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -71,6 +75,9 @@ export function NavUser() {
             }
           >
             <Avatar size="sm">
+              {user.image ? (
+                <AvatarImage alt={user.name} src={user.image} />
+              ) : null}
               <AvatarFallback>{initials}</AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
@@ -91,6 +98,9 @@ export function NavUser() {
               <DropdownMenuLabel>
                 <div className="flex items-center gap-2 py-1">
                   <Avatar size="sm">
+                    {user.image ? (
+                      <AvatarImage alt={user.name} src={user.image} />
+                    ) : null}
                     <AvatarFallback>{initials}</AvatarFallback>
                   </Avatar>
                   <div className="grid flex-1 text-left text-xs leading-tight">
@@ -104,7 +114,7 @@ export function NavUser() {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem render={<Link to="/account/security" />}>
+              <DropdownMenuItem render={<Link to="/account" />}>
                 <CircleUser />
                 Account
               </DropdownMenuItem>

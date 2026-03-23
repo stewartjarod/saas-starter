@@ -18,6 +18,7 @@ import { Route as AuthedAccountRouteImport } from './routes/_authed/account'
 import { Route as AuthedOrgSlugRouteImport } from './routes/_authed/$orgSlug'
 import { Route as AuthSignupRouteImport } from './routes/_auth/signup'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
+import { Route as AuthedAccountIndexRouteImport } from './routes/_authed/account/index'
 import { Route as AuthedOrgSlugIndexRouteImport } from './routes/_authed/$orgSlug/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AuthedAccountSecurityRouteImport } from './routes/_authed/account/security'
@@ -68,6 +69,11 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthedAccountIndexRoute = AuthedAccountIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthedAccountRoute,
+} as any)
 const AuthedOrgSlugIndexRoute = AuthedOrgSlugIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -113,12 +119,12 @@ export interface FileRoutesByFullPath {
   '/account/security': typeof AuthedAccountSecurityRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/$orgSlug/': typeof AuthedOrgSlugIndexRoute
+  '/account/': typeof AuthedAccountIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof AuthLoginRoute
   '/signup': typeof AuthSignupRoute
-  '/account': typeof AuthedAccountRouteWithChildren
   '/dashboard': typeof AuthedDashboardRoute
   '/onboarding': typeof AuthedOnboardingRoute
   '/$orgSlug/billing': typeof AuthedOrgSlugBillingRoute
@@ -127,6 +133,7 @@ export interface FileRoutesByTo {
   '/account/security': typeof AuthedAccountSecurityRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/$orgSlug': typeof AuthedOrgSlugIndexRoute
+  '/account': typeof AuthedAccountIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -145,6 +152,7 @@ export interface FileRoutesById {
   '/_authed/account/security': typeof AuthedAccountSecurityRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/_authed/$orgSlug/': typeof AuthedOrgSlugIndexRoute
+  '/_authed/account/': typeof AuthedAccountIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -162,12 +170,12 @@ export interface FileRouteTypes {
     | '/account/security'
     | '/api/auth/$'
     | '/$orgSlug/'
+    | '/account/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
     | '/signup'
-    | '/account'
     | '/dashboard'
     | '/onboarding'
     | '/$orgSlug/billing'
@@ -176,6 +184,7 @@ export interface FileRouteTypes {
     | '/account/security'
     | '/api/auth/$'
     | '/$orgSlug'
+    | '/account'
   id:
     | '__root__'
     | '/'
@@ -193,6 +202,7 @@ export interface FileRouteTypes {
     | '/_authed/account/security'
     | '/api/auth/$'
     | '/_authed/$orgSlug/'
+    | '/_authed/account/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -266,6 +276,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/login'
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRoute
+    }
+    '/_authed/account/': {
+      id: '/_authed/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AuthedAccountIndexRouteImport
+      parentRoute: typeof AuthedAccountRoute
     }
     '/_authed/$orgSlug/': {
       id: '/_authed/$orgSlug/'
@@ -344,10 +361,12 @@ const AuthedOrgSlugRouteWithChildren = AuthedOrgSlugRoute._addFileChildren(
 
 interface AuthedAccountRouteChildren {
   AuthedAccountSecurityRoute: typeof AuthedAccountSecurityRoute
+  AuthedAccountIndexRoute: typeof AuthedAccountIndexRoute
 }
 
 const AuthedAccountRouteChildren: AuthedAccountRouteChildren = {
   AuthedAccountSecurityRoute: AuthedAccountSecurityRoute,
+  AuthedAccountIndexRoute: AuthedAccountIndexRoute,
 }
 
 const AuthedAccountRouteWithChildren = AuthedAccountRoute._addFileChildren(
