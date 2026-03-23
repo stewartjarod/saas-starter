@@ -18,8 +18,10 @@ function SecurityPage() {
         </p>
       </div>
       <ChangePassword />
-      <PasskeyManagement />
-      <TwoFactorAuth />
+      <div className="grid grid-cols-2 gap-4">
+        <PasskeyManagement />
+        <TwoFactorAuth />
+      </div>
       <ActiveSessions />
     </div>
   );

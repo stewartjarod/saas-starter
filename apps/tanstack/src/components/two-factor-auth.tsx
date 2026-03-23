@@ -18,8 +18,10 @@ import {
 } from "@workspace/ui/components/dialog";
 import { Input } from "@workspace/ui/components/input";
 import { Label } from "@workspace/ui/components/label";
+import { ShieldCheck } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
-import { type FormEvent, useState } from "react";
+import type { FormEvent } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 type TwoFactorStep =
@@ -37,7 +39,7 @@ export function TwoFactorAuth() {
   const [step, setStep] = useState<TwoFactorStep>("idle");
   const [loading, setLoading] = useState(false);
   const [totpURI, setTotpURI] = useState("");
-  const [backupCodes, setBackupCodes] = useState<string[]>([]);
+  const [backupCodes, setBackupCodes] = useState<Array<string>>([]);
 
   const dialogOpen = step !== "idle";
 
@@ -119,9 +121,7 @@ export function TwoFactorAuth() {
         <CardDescription>
           Add an extra layer of security to your account.
         </CardDescription>
-        <Badge variant={enabled ? "default" : "secondary"}>
-          {enabled ? "Enabled" : "Disabled"}
-        </Badge>
+        {enabled && <Badge>Enabled</Badge>}
       </CardHeader>
       <CardContent>
         {enabled ? (
@@ -129,7 +129,18 @@ export function TwoFactorAuth() {
             Disable 2FA
           </Button>
         ) : (
-          <Button onClick={() => setStep("password-prompt")}>Enable 2FA</Button>
+          <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed p-6">
+            <ShieldCheck className="h-8 w-8 text-muted-foreground" />
+            <p className="text-muted-foreground text-sm">
+              Enable two-factor authentication
+            </p>
+            <Button
+              onClick={() => setStep("password-prompt")}
+              variant="outline"
+            >
+              Enable 2FA
+            </Button>
+          </div>
         )}
       </CardContent>
 
