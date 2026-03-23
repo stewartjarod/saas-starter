@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { authClient, signIn } from "@workspace/auth/client";
 import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
@@ -11,6 +11,9 @@ import { toast } from "sonner";
 
 export function LoginForm() {
   const navigate = useNavigate();
+  const { redirect: redirectTo } = useSearch({ strict: false }) as {
+    redirect?: string;
+  };
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -29,7 +32,7 @@ export function LoginForm() {
       return;
     }
 
-    navigate({ to: "/dashboard" });
+    navigate({ to: redirectTo ?? "/dashboard" });
   };
 
   return (
@@ -46,7 +49,15 @@ export function LoginForm() {
         />
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="password">Password</Label>
+        <div className="flex items-center justify-between">
+          <Label htmlFor="password">Password</Label>
+          <Link
+            className="text-muted-foreground text-xs underline underline-offset-4 hover:text-primary"
+            to="/forgot-password"
+          >
+            Forgot password?
+          </Link>
+        </div>
         <Input
           autoComplete="current-password"
           id="password"
@@ -72,7 +83,7 @@ export function LoginForm() {
             toast.error(error.message ?? "Passkey sign-in failed");
             return;
           }
-          navigate({ to: "/dashboard" });
+          navigate({ to: redirectTo ?? "/dashboard" });
         }}
         type="button"
         variant="outline"

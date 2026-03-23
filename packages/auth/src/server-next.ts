@@ -18,6 +18,25 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
   emailAndPassword: {
     enabled: true,
+    async sendResetPassword({ user, url }) {
+      const fromEmail = process.env.EMAIL_FROM ?? "noreply@example.com";
+      const fromName = process.env.EMAIL_FROM_NAME ?? "SaaS Starter";
+
+      const { getEmail } = await import(
+        /* webpackIgnore: true */ "@workspace/email"
+      );
+      const email = await getEmail();
+      await email.send({
+        from: { email: fromEmail, name: fromName },
+        to: user.email,
+        subject: "Reset your password",
+        html: `<p>Hi ${user.name},</p>
+<p>We received a request to reset your password.</p>
+<p><a href="${url}">Reset Password</a></p>
+<p>This link expires in 1 hour. If you didn't request this, you can safely ignore this email.</p>`,
+        tags: { type: "password-reset", userId: user.id },
+      });
+    },
   },
   plugins: [
     organization({

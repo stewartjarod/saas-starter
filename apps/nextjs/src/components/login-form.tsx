@@ -7,13 +7,15 @@ import { Label } from "@workspace/ui/components/label";
 import { Separator } from "@workspace/ui/components/separator";
 import { Fingerprint } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import { useState } from "react";
 import { toast } from "sonner";
 
 export function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirectTo = searchParams.get("redirect") ?? "/dashboard";
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -32,7 +34,7 @@ export function LoginForm() {
       return;
     }
 
-    router.push("/dashboard");
+    router.push(redirectTo);
   };
 
   return (
@@ -49,7 +51,15 @@ export function LoginForm() {
         />
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="password">Password</Label>
+        <div className="flex items-center justify-between">
+          <Label htmlFor="password">Password</Label>
+          <Link
+            className="text-muted-foreground text-xs underline underline-offset-4 hover:text-primary"
+            href="/forgot-password"
+          >
+            Forgot password?
+          </Link>
+        </div>
         <Input
           autoComplete="current-password"
           id="password"
@@ -75,7 +85,7 @@ export function LoginForm() {
             toast.error(error.message ?? "Passkey sign-in failed");
             return;
           }
-          router.push("/dashboard");
+          router.push(redirectTo);
         }}
         type="button"
         variant="outline"
