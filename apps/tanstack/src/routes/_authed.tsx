@@ -1,19 +1,29 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-import { getSession } from "../lib/auth.functions.js";
+import { SidebarProvider } from "@workspace/ui/components/sidebar";
+import { getSession, getSidebarState } from "../lib/auth.functions.js";
 
 export const Route = createFileRoute("/_authed")({
   beforeLoad: async () => {
-    const session = await getSession();
+    const [session, sidebarOpen] = await Promise.all([
+      getSession(),
+      getSidebarState(),
+    ]);
 
     if (!session) {
       throw redirect({ to: "/login" });
     }
 
-    return { session };
+    return { session, sidebarOpen };
   },
   component: AuthedLayout,
 });
 
 function AuthedLayout() {
-  return <Outlet />;
+  const { sidebarOpen } = Route.useRouteContext();
+
+  return (
+    <SidebarProvider defaultOpen={sidebarOpen}>
+      <Outlet />
+    </SidebarProvider>
+  );
 }

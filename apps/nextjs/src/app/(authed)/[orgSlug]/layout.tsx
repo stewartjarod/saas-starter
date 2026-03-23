@@ -13,12 +13,14 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
+import { useSidebarDefaultOpen } from "@/lib/sidebar-cookie";
 
 export default function OrgLayout({ children }: { children: React.ReactNode }) {
   const { orgSlug } = useParams<{ orgSlug: string }>();
   const { data: orgs } = useListOrganizations();
   const { data: activeOrg } = useActiveOrganization();
   const router = useRouter();
+  const sidebarDefaultOpen = useSidebarDefaultOpen();
 
   const targetOrg = orgs?.find((o) => o.slug === orgSlug);
 
@@ -46,7 +48,7 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={sidebarDefaultOpen}>
       <AppSidebar />
       <SidebarInset>
         <SiteHeader />

@@ -4,10 +4,7 @@ import {
   useActiveOrganization,
   useListOrganizations,
 } from "@workspace/auth/client";
-import {
-  SidebarInset,
-  SidebarProvider,
-} from "@workspace/ui/components/sidebar";
+import { SidebarInset } from "@workspace/ui/components/sidebar";
 import { useEffect } from "react";
 import { AppSidebar } from "../../components/app-sidebar.js";
 import { SiteHeader } from "../../components/site-header.js";
@@ -52,7 +49,7 @@ function OrgLayout() {
   }
 
   return (
-    <SidebarProvider>
+    <>
       <AppSidebar />
       <SidebarInset>
         <SiteHeader />
@@ -60,6 +57,6 @@ function OrgLayout() {
           <Outlet />
         </main>
       </SidebarInset>
-    </SidebarProvider>
+    </>
   );
 }

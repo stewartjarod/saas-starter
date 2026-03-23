@@ -51,11 +51,19 @@ export function OrgSwitcher() {
               />
             }
           >
-            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-              <span className="font-bold text-sm">
-                {activeOrg?.name?.[0]?.toUpperCase() ?? "?"}
-              </span>
-            </div>
+            {activeOrg?.logo ? (
+              <img
+                alt={activeOrg.name}
+                className="size-8 rounded-lg object-cover"
+                src={activeOrg.logo}
+              />
+            ) : (
+              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                <span className="font-bold text-sm">
+                  {activeOrg?.name?.[0]?.toUpperCase() ?? "?"}
+                </span>
+              </div>
+            )}
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">
                 {activeOrg?.name ?? "Select workspace"}
@@ -78,11 +86,19 @@ export function OrgSwitcher() {
                 key={org.id}
                 onClick={() => handleSwitch(org.id)}
               >
-                <div className="flex aspect-square size-6 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-                  <span className="font-bold text-xs">
-                    {org.name[0]?.toUpperCase()}
-                  </span>
-                </div>
+                {org.logo ? (
+                  <img
+                    alt={org.name}
+                    className="size-6 rounded-md object-cover"
+                    src={org.logo}
+                  />
+                ) : (
+                  <div className="flex aspect-square size-6 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
+                    <span className="font-bold text-xs">
+                      {org.name[0]?.toUpperCase()}
+                    </span>
+                  </div>
+                )}
                 <span className="truncate">{org.name}</span>
                 {activeOrg?.id === org.id && <Check className="ml-auto" />}
               </DropdownMenuItem>

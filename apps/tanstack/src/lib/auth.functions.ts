@@ -20,3 +20,9 @@ export const ensureSession = createServerFn({ method: "GET" }).handler(
     return session;
   }
 );
+
+export const getSidebarState = createServerFn({ method: "GET" }).handler(() => {
+  const headers = getRequestHeaders();
+  const cookie = headers.get("cookie") ?? "";
+  return !cookie.includes("sidebar_state=false");
+});

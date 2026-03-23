@@ -7,7 +7,7 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@workspace/ui/components/sidebar";
-import { CreditCard, LayoutDashboard, Settings, Users } from "lucide-react";
+import { LayoutDashboard, Settings } from "lucide-react";
 import { useParams } from "next/navigation";
 import type { NavItem } from "./nav-main";
 import { NavMain } from "./nav-main";
@@ -23,16 +23,14 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
       href: `/${orgSlug}`,
       icon: LayoutDashboard,
     },
-    { title: "Members", href: `/${orgSlug}/members`, icon: Users },
     {
       title: "Settings",
-      href: `/${orgSlug}/settings`,
       icon: Settings,
-    },
-    {
-      title: "Billing",
-      href: `/${orgSlug}/billing`,
-      icon: CreditCard,
+      items: [
+        { title: "General", href: `/${orgSlug}/settings` },
+        { title: "Members", href: `/${orgSlug}/members` },
+        { title: "Billing", href: `/${orgSlug}/billing` },
+      ],
     },
   ];
 

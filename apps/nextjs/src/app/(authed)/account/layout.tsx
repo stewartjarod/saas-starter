@@ -6,14 +6,17 @@ import {
 } from "@workspace/ui/components/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { SiteHeader } from "@/components/site-header";
+import { useSidebarDefaultOpen } from "@/lib/sidebar-cookie";
 
 export default function AccountLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const sidebarDefaultOpen = useSidebarDefaultOpen();
+
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={sidebarDefaultOpen}>
       <AppSidebar />
       <SidebarInset>
         <SiteHeader />
