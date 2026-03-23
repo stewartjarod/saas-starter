@@ -136,9 +136,7 @@ describe("NavUser", () => {
 
     const accountLink = screen.getByText("Account");
     expect(accountLink).toBeDefined();
-    expect(accountLink.closest("a")?.getAttribute("href")).toBe(
-      "/account/security"
-    );
+    expect(accountLink.closest("a")?.getAttribute("href")).toBe("/account");
 
     const securityLink = screen.getByText("Security");
     expect(securityLink).toBeDefined();

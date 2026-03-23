@@ -65,6 +65,7 @@ vi.mock("@workspace/ui/components/sidebar", () => ({
   SidebarGroupLabel: ({ children }: { children: React.ReactNode }) => (
     <span>{children}</span>
   ),
+  SidebarRail: () => <div />,
   useSidebar: () => ({ isMobile: false }),
 }));
 
