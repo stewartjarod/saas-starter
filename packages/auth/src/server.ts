@@ -15,6 +15,7 @@ const stripeClient = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
+  user: { deleteUser: { enabled: true } },
   emailVerification: {
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
