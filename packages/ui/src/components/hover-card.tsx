@@ -6,7 +6,7 @@ function HoverCard({ ...props }: PopoverPrimitive.Root.Props) {
 }
 
 function HoverCardTrigger({
-  delay = 0,
+  delay = { open: 0, close: 300 },
   ...props
 }: PopoverPrimitive.Trigger.Props) {
   return <PopoverPrimitive.Trigger delay={delay} openOnHover {...props} />;
@@ -15,7 +15,7 @@ function HoverCardTrigger({
 function HoverCardContent({
   align = "start",
   side = "right",
-  sideOffset = 8,
+  sideOffset = 4,
   className,
   children,
   ...props
@@ -25,12 +25,13 @@ function HoverCardContent({
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Positioner
         align={align}
+        className="z-60"
         side={side}
         sideOffset={sideOffset}
       >
         <PopoverPrimitive.Popup
           className={cn(
-            "z-50 w-48 rounded-md border bg-popover p-2 text-popover-foreground shadow-md",
+            "w-48 rounded-md border bg-popover p-2 text-popover-foreground shadow-md",
             className
           )}
           {...props}
