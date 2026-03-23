@@ -3,7 +3,6 @@ import { stripe } from "@better-auth/stripe";
 import { db } from "@workspace/db/client";
 // biome-ignore lint/performance/noNamespaceImport: drizzle adapter requires full schema namespace
 import * as schema from "@workspace/db/schema";
-import { email } from "@workspace/email";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { organization, twoFactor } from "better-auth/plugins";
@@ -30,6 +29,10 @@ export const auth = betterAuth({
         const acceptUrl = `${appUrl}/invite/${invitation.id}`;
         const inviterName = inviter.user.name ?? inviter.user.email;
 
+        const { getEmail } = await import(
+          /* @vite-ignore */ "@workspace/email"
+        );
+        const email = await getEmail();
         await email.send({
           from: {
             email: process.env.EMAIL_FROM ?? "noreply@example.com",

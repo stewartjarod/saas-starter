@@ -11,6 +11,9 @@
     "fix": "ultracite fix",
     "baseline": "baseline scan ."
   },
+  "dependencies": {
+    "@wraps.dev/email": "latest"
+  },
   "devDependencies": {
     "@biomejs/biome": "2.4.7",
     "code-baseline": "^1.6.0",
