@@ -101,6 +101,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
               isCollapsed ? (
                 <HoverCard key={item.title}>
                   <HoverCardTrigger
+                    nativeButton={false}
                     render={
                       <SidebarMenuItem>
                         <SidebarMenuButton isActive={isGroupActive(item)}>
