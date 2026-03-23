@@ -6,10 +6,18 @@ function HoverCard({ ...props }: PopoverPrimitive.Root.Props) {
 }
 
 function HoverCardTrigger({
-  delay = { open: 0, close: 300 },
+  delay = 0,
+  closeDelay = 300,
   ...props
 }: PopoverPrimitive.Trigger.Props) {
-  return <PopoverPrimitive.Trigger delay={delay} openOnHover {...props} />;
+  return (
+    <PopoverPrimitive.Trigger
+      closeDelay={closeDelay}
+      delay={delay}
+      openOnHover
+      {...props}
+    />
+  );
 }
 
 function HoverCardContent({

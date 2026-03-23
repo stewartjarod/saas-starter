@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const EMAIL_LABEL = /email/i;
 const SUBMIT_BUTTON = /send reset link/i;
+const CHECK_INBOX_RE = /check your inbox/i;
 
 const mockRequestPasswordReset = vi.fn();
 
@@ -67,7 +68,7 @@ describe("ForgotPasswordForm", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText(/check your inbox/i)).toBeDefined();
+      expect(screen.getByText(CHECK_INBOX_RE)).toBeDefined();
     });
   });
 });

@@ -8,6 +8,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { organization, twoFactor } from "better-auth/plugins";
 import Stripe from "stripe";
+import { ac, roles } from "./permissions.js";
 
 const getStripeClient = () =>
   new Stripe(process.env.STRIPE_SECRET_KEY as string, {
@@ -41,6 +42,8 @@ export const auth = betterAuth({
   },
   plugins: [
     organization({
+      ac,
+      roles,
       sendInvitationEmail: async ({
         organization: org,
         invitation,
@@ -94,11 +97,12 @@ export const auth = betterAuth({
           if (!member) {
             return false;
           }
+          const { role } = member as { role: string };
           if (
             action === "upgrade-subscription" ||
             action === "cancel-subscription"
           ) {
-            return member.role === "owner" || member.role === "admin";
+            return role === "owner" || role === "admin";
           }
           return true;
         },

@@ -39,7 +39,7 @@ export function TwoFactorAuth() {
   const [step, setStep] = useState<TwoFactorStep>("idle");
   const [loading, setLoading] = useState(false);
   const [totpURI, setTotpURI] = useState("");
-  const [backupCodes, setBackupCodes] = useState<Array<string>>([]);
+  const [backupCodes, setBackupCodes] = useState<string[]>([]);
 
   const dialogOpen = step !== "idle";
 

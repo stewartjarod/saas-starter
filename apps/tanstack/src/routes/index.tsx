@@ -1,5 +1,5 @@
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
-import { Button } from "@workspace/ui/components/button";
+import { buttonVariants } from "@workspace/ui/components/button";
 import { getSession } from "../lib/auth.functions.js";
 
 export const Route = createFileRoute("/")({
@@ -21,12 +21,12 @@ function LandingPage() {
           Authentication, organizations, and billing — ready to go.
         </p>
         <div className="flex justify-center gap-3">
-          <Button asChild>
-            <Link to="/login">Sign in</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link to="/signup">Sign up</Link>
-          </Button>
+          <Link className={buttonVariants()} to="/login">
+            Sign in
+          </Link>
+          <Link className={buttonVariants({ variant: "outline" })} to="/signup">
+            Sign up
+          </Link>
         </div>
       </div>
     </div>

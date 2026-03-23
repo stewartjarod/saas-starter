@@ -117,8 +117,8 @@ describe("TwoFactorAuth", () => {
     render(<TwoFactorAuth />);
 
     expect(screen.getByText("Two-Factor Authentication")).toBeDefined();
-    expect(screen.getByTestId("badge")).toBeDefined();
-    expect(screen.getByTestId("badge").textContent).toBe("Disabled");
+    expect(screen.queryByTestId("badge")).toBeNull();
+    expect(screen.getByText("Enable two-factor authentication")).toBeDefined();
     expect(screen.getByRole("button", { name: ENABLE_RE })).toBeDefined();
   });
 

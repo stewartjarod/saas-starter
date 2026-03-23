@@ -8,9 +8,10 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { organization, twoFactor } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import Stripe from "stripe";
+import { ac, roles } from "./permissions.js";
 
 const stripeClient = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-  apiVersion: "2025-04-30.basil",
+  apiVersion: "2026-02-25.clover",
 });
 
 export const auth = betterAuth({
@@ -59,6 +60,8 @@ export const auth = betterAuth({
   },
   plugins: [
     organization({
+      ac,
+      roles,
       sendInvitationEmail: async ({
         organization: org,
         invitation,
@@ -112,11 +115,12 @@ export const auth = betterAuth({
           if (!member) {
             return false;
           }
+          const { role } = member as { role: string };
           if (
             action === "upgrade-subscription" ||
             action === "cancel-subscription"
           ) {
-            return member.role === "owner" || member.role === "admin";
+            return role === "owner" || role === "admin";
           }
           return true;
         },

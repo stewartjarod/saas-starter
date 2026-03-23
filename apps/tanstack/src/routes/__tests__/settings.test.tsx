@@ -25,12 +25,13 @@ vi.mock("@workspace/auth/client", () => ({
   useSession: () => ({
     data: { user: { id: "user-1", name: "Test User", email: "test@test.com" } },
   }),
+  usePermission: () => true,
 }));
 
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => {
     const routeFn = (opts: unknown) => {
-      (createFileRoute as { _opts: unknown })._opts = opts;
+      (createFileRoute as unknown as { _opts: unknown })._opts = opts;
       return { useNavigate: () => mockNavigate };
     };
     return routeFn;
@@ -40,7 +41,7 @@ vi.mock("@tanstack/react-router", () => ({
 
 const createFileRoute = vi.mocked(
   (await import("@tanstack/react-router")).createFileRoute
-);
+) as unknown as { _opts: { component: React.FC } };
 
 let mockOnOpenChange: ((open: boolean) => void) | undefined;
 
@@ -123,7 +124,7 @@ const YES_DELETE_BUTTON = /yes, delete workspace/i;
 
 async function getSettingsComponent() {
   await import("../_authed/$orgSlug/settings/general.js");
-  return (createFileRoute._opts as { component: React.FC }).component;
+  return createFileRoute._opts.component;
 }
 
 describe("Settings — Delete Workspace", () => {

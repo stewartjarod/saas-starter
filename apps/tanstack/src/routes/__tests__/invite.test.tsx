@@ -17,14 +17,18 @@ vi.mock("@workspace/auth/client", () => ({
 
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (opts: unknown) => {
-    (createFileRoute as { _opts: unknown })._opts = opts;
+    (createFileRoute as unknown as { _opts: unknown })._opts = opts;
     return { useParams: () => ({ id: "inv_123" }) };
   },
   Link: ({
     children,
     to,
     ...props
-  }: { children: React.ReactNode; to: string; className?: string }) => (
+  }: {
+    children: React.ReactNode;
+    to: string;
+    className?: string;
+  }) => (
     <a href={to} {...props}>
       {children}
     </a>
@@ -34,7 +38,9 @@ vi.mock("@tanstack/react-router", () => ({
 
 const createFileRoute = vi.mocked(
   (await import("@tanstack/react-router")).createFileRoute
-);
+) as unknown as { _opts: { component: React.FC } };
+
+const INVITED_RE = /alice@example\.com invited you to join as a member/;
 
 afterEach(() => {
   cleanup();
@@ -45,9 +51,8 @@ describe("InvitePage", () => {
   it("shows loading spinner while session is loading", async () => {
     mockUseSession.mockReturnValue({ data: null, isPending: true });
 
-    const mod = await import("../invite/$id.js");
-    const Component = (createFileRoute._opts as { component: React.FC })
-      .component;
+    await import("../invite/$id.js");
+    const Component = createFileRoute._opts.component;
     render(<Component />);
 
     expect(document.querySelector(".animate-spin")).toBeDefined();
@@ -57,8 +62,7 @@ describe("InvitePage", () => {
     mockUseSession.mockReturnValue({ data: null, isPending: false });
 
     await import("../invite/$id.js");
-    const Component = (createFileRoute._opts as { component: React.FC })
-      .component;
+    const Component = createFileRoute._opts.component;
     render(<Component />);
 
     await waitFor(() => {
@@ -71,8 +75,7 @@ describe("InvitePage", () => {
     mockUseSession.mockReturnValue({ data: null, isPending: false });
 
     await import("../invite/$id.js");
-    const Component = (createFileRoute._opts as { component: React.FC })
-      .component;
+    const Component = createFileRoute._opts.component;
     render(<Component />);
 
     await waitFor(() => {
@@ -101,15 +104,12 @@ describe("InvitePage", () => {
     });
 
     await import("../invite/$id.js");
-    const Component = (createFileRoute._opts as { component: React.FC })
-      .component;
+    const Component = createFileRoute._opts.component;
     render(<Component />);
 
     await waitFor(() => {
       expect(screen.getByText("Join Acme Corp")).toBeDefined();
-      expect(
-        screen.getByText(/alice@example\.com invited you to join as a member/)
-      ).toBeDefined();
+      expect(screen.getByText(INVITED_RE)).toBeDefined();
       expect(screen.getByText("Signed in as bob@example.com")).toBeDefined();
       expect(screen.getByText("Accept")).toBeDefined();
       expect(screen.getByText("Decline")).toBeDefined();
@@ -127,8 +127,7 @@ describe("InvitePage", () => {
     });
 
     await import("../invite/$id.js");
-    const Component = (createFileRoute._opts as { component: React.FC })
-      .component;
+    const Component = createFileRoute._opts.component;
     render(<Component />);
 
     await waitFor(() => {

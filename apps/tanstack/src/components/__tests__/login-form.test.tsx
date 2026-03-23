@@ -80,7 +80,10 @@ describe("LoginForm", () => {
   });
 
   it("navigates to /dashboard by default after login", async () => {
-    mockSignInEmail.mockResolvedValueOnce({ data: { session: {} }, error: null });
+    mockSignInEmail.mockResolvedValueOnce({
+      data: { session: {} },
+      error: null,
+    });
 
     const { LoginForm } = await import("../../components/login-form.js");
     render(<LoginForm />);
@@ -100,7 +103,10 @@ describe("LoginForm", () => {
 
   it("navigates to redirect param after login when provided", async () => {
     mockSearchParams = { redirect: "/invite/abc123" };
-    mockSignInEmail.mockResolvedValueOnce({ data: { session: {} }, error: null });
+    mockSignInEmail.mockResolvedValueOnce({
+      data: { session: {} },
+      error: null,
+    });
 
     const { LoginForm } = await import("../../components/login-form.js");
     render(<LoginForm />);
