@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   organization,
   useActiveOrganization,
-  useSession,
+  usePermission,
 } from "@workspace/auth/client";
 import { Button } from "@workspace/ui/components/button";
 import {
@@ -25,12 +25,7 @@ export const Route = createFileRoute("/_authed/$orgSlug/settings/general")({
 
 function GeneralSettingsPage() {
   const { data: activeOrg } = useActiveOrganization();
-  const { data: session } = useSession();
-
-  const currentMember = activeOrg?.members?.find(
-    (m) => m.userId === session?.user?.id
-  );
-  const isOwner = currentMember?.role === "owner";
+  const canDeleteOrg = usePermission({ organization: ["delete"] });
 
   return (
     <div className="space-y-6">
@@ -42,7 +37,9 @@ function GeneralSettingsPage() {
       </div>
       <OrgLogoUpload />
       <OrgForm />
-      {isOwner && <DeleteWorkspaceSection organizationId={activeOrg?.id} />}
+      {canDeleteOrg && (
+        <DeleteWorkspaceSection organizationId={activeOrg?.id} />
+      )}
     </div>
   );
 }

@@ -8,7 +8,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { organization, twoFactor } from "better-auth/plugins";
 import Stripe from "stripe";
-import { ac, roles } from "./permissions.js";
+import { ac, roles } from "./permissions";
 
 const getStripeClient = () =>
   new Stripe(process.env.STRIPE_SECRET_KEY as string, {

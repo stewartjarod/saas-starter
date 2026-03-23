@@ -3,7 +3,7 @@
 import {
   authClient,
   useActiveOrganization,
-  useSession,
+  usePermission,
 } from "@workspace/auth/client";
 import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
@@ -70,16 +70,11 @@ const STATUS_LABELS: Record<string, string> = {
 
 export default function BillingPage() {
   const { data: activeOrg } = useActiveOrganization();
-  const { data: session } = useSession();
   const { orgSlug } = useParams<{ orgSlug: string }>();
   const [subscription, setSubscription] = useState<Subscription | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
-
-  const members = activeOrg?.members ?? [];
-  const currentMember = members.find((m) => m.userId === session?.user?.id);
-  const isAdminOrOwner =
-    currentMember?.role === "admin" || currentMember?.role === "owner";
+  const canManageBilling = usePermission({ billing: ["manage"] });
 
   useEffect(() => {
     if (!activeOrg?.id) {
@@ -218,7 +213,7 @@ export default function BillingPage() {
               <Badge variant="outline">Canceling at period end</Badge>
             )}
           </CardContent>
-          {isAdminOrOwner && (
+          {canManageBilling && (
             <CardFooter className="flex gap-2 border-t">
               {isCanceledButActive ? (
                 <ActionButton
@@ -268,7 +263,7 @@ export default function BillingPage() {
           name="Pro"
           price="$20"
         >
-          {!isProActive && isAdminOrOwner && (
+          {!isProActive && canManageBilling && (
             <Button
               className="w-full"
               disabled={actionLoading !== null || !activeOrg?.id}

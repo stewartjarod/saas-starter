@@ -3,6 +3,7 @@
 import {
   organization,
   useActiveOrganization,
+  usePermission,
   useSession,
 } from "@workspace/auth/client";
 import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar";
@@ -95,9 +96,8 @@ export default function MembersPage() {
     (inv) => inv.status === "pending"
   );
 
-  const currentMember = members.find((m) => m.userId === session?.user?.id);
-  const isAdminOrOwner =
-    currentMember?.role === "admin" || currentMember?.role === "owner";
+  const canInvite = usePermission({ invitation: ["create"] });
+  const canManageMembers = usePermission({ member: ["update", "delete"] });
 
   return (
     <div className="space-y-6">
@@ -108,14 +108,14 @@ export default function MembersPage() {
             Manage your team members and invitations.
           </p>
         </div>
-        {isAdminOrOwner && <InviteMemberDialog onSuccess={refetch} />}
+        {canInvite && <InviteMemberDialog onSuccess={refetch} />}
       </div>
 
       <div className="space-y-1">
         {members.map((member) => (
           <MemberRow
+            canManage={canManageMembers}
             currentUserId={session?.user?.id}
-            isAdminOrOwner={isAdminOrOwner}
             key={member.id}
             member={member}
             onUpdate={refetch}
@@ -129,8 +129,8 @@ export default function MembersPage() {
           <div className="space-y-1">
             {invitations.map((inv) => (
               <InvitationRow
+                canCancel={canInvite}
                 invitation={inv}
-                isAdminOrOwner={isAdminOrOwner}
                 key={inv.id}
                 onCancel={refetch}
               />
@@ -145,7 +145,7 @@ export default function MembersPage() {
 function MemberRow({
   member,
   currentUserId,
-  isAdminOrOwner,
+  canManage: canManageMembers,
   onUpdate,
 }: {
   member: {
@@ -155,12 +155,13 @@ function MemberRow({
     user: { id: string; name: string; email: string; image?: string | null };
   };
   currentUserId?: string;
-  isAdminOrOwner?: boolean;
+  canManage?: boolean;
   onUpdate: () => void;
 }) {
   const [loading, setLoading] = useState(false);
   const isCurrentUser = member.userId === currentUserId;
-  const canManage = isAdminOrOwner && !isCurrentUser && member.role !== "owner";
+  const canManage =
+    canManageMembers && !isCurrentUser && member.role !== "owner";
 
   const handleRoleChange = async (role: Role) => {
     setLoading(true);
@@ -291,7 +292,7 @@ function RemoveMemberDialog({
 
 function InvitationRow({
   invitation,
-  isAdminOrOwner,
+  canCancel,
   onCancel,
 }: {
   invitation: {
@@ -301,7 +302,7 @@ function InvitationRow({
     status: string;
     expiresAt: Date;
   };
-  isAdminOrOwner?: boolean;
+  canCancel?: boolean;
   onCancel: () => void;
 }) {
   const [loading, setLoading] = useState(false);
@@ -328,7 +329,7 @@ function InvitationRow({
       </div>
       <div className="flex items-center gap-2">
         <Badge variant="outline">Pending</Badge>
-        {isAdminOrOwner && (
+        {canCancel && (
           <Button
             disabled={loading}
             onClick={handleCancel}

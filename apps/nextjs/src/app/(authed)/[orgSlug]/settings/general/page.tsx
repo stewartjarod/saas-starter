@@ -3,7 +3,7 @@
 import {
   organization,
   useActiveOrganization,
-  useSession,
+  usePermission,
 } from "@workspace/auth/client";
 import { Button } from "@workspace/ui/components/button";
 import {
@@ -23,12 +23,7 @@ import { OrgLogoUpload } from "@/components/org-logo-upload";
 
 export default function SettingsPage() {
   const { data: activeOrg } = useActiveOrganization();
-  const { data: session } = useSession();
-
-  const currentMember = activeOrg?.members?.find(
-    (m) => m.userId === session?.user?.id
-  );
-  const isOwner = currentMember?.role === "owner";
+  const canDeleteOrg = usePermission({ organization: ["delete"] });
 
   return (
     <div className="space-y-6">
@@ -40,7 +35,9 @@ export default function SettingsPage() {
       </div>
       <OrgLogoUpload />
       <OrgForm />
-      {isOwner && <DeleteWorkspaceSection organizationId={activeOrg?.id} />}
+      {canDeleteOrg && (
+        <DeleteWorkspaceSection organizationId={activeOrg?.id} />
+      )}
     </div>
   );
 }
