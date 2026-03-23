@@ -25,6 +25,7 @@ dist
 .nitro
 .tanstack
 .vinxi
+.next
 
 # Debug
 npm-debug.log*
