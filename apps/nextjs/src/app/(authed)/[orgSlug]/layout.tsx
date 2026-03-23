@@ -1,0 +1,43 @@
+"use client";
+
+import {
+  organization,
+  useActiveOrganization,
+  useListOrganizations,
+} from "@workspace/auth/client";
+import { useParams, useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+export default function OrgLayout({ children }: { children: React.ReactNode }) {
+  const { orgSlug } = useParams<{ orgSlug: string }>();
+  const { data: orgs } = useListOrganizations();
+  const { data: activeOrg } = useActiveOrganization();
+  const router = useRouter();
+
+  const targetOrg = orgs?.find((o) => o.slug === orgSlug);
+
+  useEffect(() => {
+    if (!orgs) {
+      return;
+    }
+
+    if (!targetOrg) {
+      if (orgs.length > 0) {
+        router.replace(`/${orgs[0].slug}/dashboard`);
+      } else {
+        router.replace("/onboarding");
+      }
+      return;
+    }
+
+    if (activeOrg?.id !== targetOrg.id) {
+      organization.setActive({ organizationId: targetOrg.id });
+    }
+  }, [orgs, targetOrg, activeOrg, router]);
+
+  if (!(orgs && targetOrg)) {
+    return null;
+  }
+
+  return children;
+}

@@ -11,6 +11,7 @@
     "@better-auth/passkey": "^1.5.5",
     "@better-auth/stripe": "^1.5.5",
     "@workspace/db": "workspace:*",
+    "@workspace/email": "workspace:*",
     "better-auth": "^1.5.5",
     "stripe": "^20.4.1"
   },
@@ -20,6 +21,7 @@
   },
   "exports": {
     "./server": "./src/server.ts",
+    "./server-next": "./src/server-next.ts",
     "./client": "./src/client.ts",
     "./types": "./src/types.ts"
   }

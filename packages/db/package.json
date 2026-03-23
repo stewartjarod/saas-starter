@@ -7,7 +7,7 @@
     "test": "vitest",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:push": "dotenv -e ../../apps/web/.env -- drizzle-kit push",
+    "db:push": "dotenv -e ../../apps/tanstack/.env -- drizzle-kit push",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {

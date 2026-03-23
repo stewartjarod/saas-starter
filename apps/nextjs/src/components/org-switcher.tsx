@@ -31,7 +31,8 @@ export function OrgSwitcher() {
 
   const handleSwitch = async (orgId: string) => {
     await organization.setActive({ organizationId: orgId });
-    router.push("/dashboard");
+    const target = orgs?.find((o) => o.id === orgId);
+    router.push(`/${target?.slug}/dashboard`);
   };
 
   const handleCreate = () => {

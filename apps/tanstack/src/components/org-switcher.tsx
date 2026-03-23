@@ -28,8 +28,12 @@ export function OrgSwitcher() {
   const navigate = useNavigate();
 
   const handleSwitch = async (orgId: string) => {
+    const target = orgs?.find((o) => o.id === orgId);
     await organization.setActive({ organizationId: orgId });
-    navigate({ to: "/dashboard" });
+    navigate({
+      to: "/$orgSlug/dashboard",
+      params: { orgSlug: target?.slug ?? orgId },
+    });
   };
 
   const handleCreate = () => {
