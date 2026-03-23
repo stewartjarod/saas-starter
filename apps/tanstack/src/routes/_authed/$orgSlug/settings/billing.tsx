@@ -5,7 +5,7 @@ import { Button } from "@workspace/ui/components/button";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/_authed/$orgSlug/billing")({
+export const Route = createFileRoute("/_authed/$orgSlug/settings/billing")({
   component: BillingPage,
 });
 
@@ -43,8 +43,8 @@ function BillingPage() {
     const { error } = await authClient.subscription.upgrade({
       plan: "pro",
       referenceId: activeOrg?.id ?? "",
-      successUrl: `${window.location.origin}/${orgSlug}/billing`,
-      cancelUrl: `${window.location.origin}/${orgSlug}/billing`,
+      successUrl: `${window.location.origin}/${orgSlug}/settings/billing`,
+      cancelUrl: `${window.location.origin}/${orgSlug}/settings/billing`,
     });
 
     if (error) {

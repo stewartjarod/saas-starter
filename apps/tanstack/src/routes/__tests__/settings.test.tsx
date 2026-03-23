@@ -122,7 +122,7 @@ const DONT_DELETE_BUTTON = /don't delete workspace/i;
 const YES_DELETE_BUTTON = /yes, delete workspace/i;
 
 async function getSettingsComponent() {
-  await import("../_authed/$orgSlug/settings.js");
+  await import("../_authed/$orgSlug/settings/general.js");
   return (createFileRoute._opts as { component: React.FC }).component;
 }
 

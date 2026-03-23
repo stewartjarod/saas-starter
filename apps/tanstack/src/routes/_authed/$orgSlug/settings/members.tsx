@@ -45,7 +45,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
-export const Route = createFileRoute("/_authed/$orgSlug/members")({
+export const Route = createFileRoute("/_authed/$orgSlug/settings/members")({
   component: MembersPage,
 });
 

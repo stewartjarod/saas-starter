@@ -65,8 +65,21 @@ vi.mock("@workspace/ui/components/sidebar", () => ({
   SidebarGroupLabel: ({ children }: { children: React.ReactNode }) => (
     <span>{children}</span>
   ),
+  SidebarMenuSub: ({ children }: { children: React.ReactNode }) => (
+    <ul>{children}</ul>
+  ),
+  SidebarMenuSubItem: ({ children }: { children: React.ReactNode }) => (
+    <li>{children}</li>
+  ),
+  SidebarMenuSubButton: ({
+    children,
+  }: {
+    children: React.ReactNode;
+    isActive?: boolean;
+    render?: React.ReactElement;
+  }) => <span>{children}</span>,
   SidebarRail: () => <div />,
-  useSidebar: () => ({ isMobile: false }),
+  useSidebar: () => ({ isMobile: false, state: "expanded" }),
 }));
 
 vi.mock("@workspace/ui/components/dropdown-menu", () => ({
@@ -115,11 +128,62 @@ vi.mock("@workspace/ui/components/avatar", () => ({
   ),
 }));
 
+vi.mock("@workspace/ui/components/collapsible", () => ({
+  Collapsible: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CollapsibleTrigger: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  CollapsibleContent: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+}));
+
+vi.mock("@workspace/ui/components/hover-card", () => ({
+  HoverCard: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  HoverCardTrigger: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  HoverCardContent: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+}));
+
 vi.mock("tanstack-theme-kit", () => ({
   useTheme: () => ({ theme: "system", setTheme: vi.fn() }),
 }));
 
-afterEach(cleanup);
+const localStorageMock = {
+  store: {} as Record<string, string>,
+  getItem: vi.fn((key: string) => localStorageMock.store[key] ?? null),
+  setItem: vi.fn((key: string, value: string) => {
+    localStorageMock.store[key] = value;
+  }),
+  removeItem: vi.fn((key: string) => {
+    delete localStorageMock.store[key];
+  }),
+  clear: vi.fn(() => {
+    localStorageMock.store = {};
+  }),
+  get length() {
+    return Object.keys(localStorageMock.store).length;
+  },
+  key: vi.fn(
+    (index: number) => Object.keys(localStorageMock.store)[index] ?? null
+  ),
+};
+
+Object.defineProperty(globalThis, "localStorage", {
+  value: localStorageMock,
+});
+
+afterEach(() => {
+  cleanup();
+  localStorageMock.store = {};
+});
 
 describe("AppSidebar", () => {
   it("renders nav items: Dashboard, Members, Settings, Billing", async () => {

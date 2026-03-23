@@ -1,5 +1,4 @@
-"use client";
-
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
   organization,
   useActiveOrganization,
@@ -16,12 +15,15 @@ import {
   DialogTitle,
 } from "@workspace/ui/components/dialog";
 import { Loader2 } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { OrgForm } from "@/components/org-form";
-import { OrgLogoUpload } from "@/components/org-logo-upload";
+import { OrgForm } from "../../../../components/org-form.js";
+import { OrgLogoUpload } from "../../../../components/org-logo-upload.js";
 
-export default function SettingsPage() {
+export const Route = createFileRoute("/_authed/$orgSlug/settings/general")({
+  component: GeneralSettingsPage,
+});
+
+function GeneralSettingsPage() {
   const { data: activeOrg } = useActiveOrganization();
   const { data: session } = useSession();
 
@@ -33,7 +35,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <h1 className="font-semibold text-lg">Settings</h1>
+        <h1 className="font-semibold text-lg">General</h1>
         <p className="text-muted-foreground text-sm">
           Manage your organization settings.
         </p>
@@ -52,7 +54,7 @@ function DeleteWorkspaceSection({
 }) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
+  const navigate = useNavigate();
 
   const handleDelete = async () => {
     if (!organizationId) {
@@ -60,7 +62,7 @@ function DeleteWorkspaceSection({
     }
     setLoading(true);
     await organization.delete({ organizationId });
-    router.replace("/");
+    navigate({ to: "/" });
   };
 
   return (

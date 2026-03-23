@@ -50,7 +50,7 @@ export function OrgForm() {
     toast.success("Organization updated");
 
     if (slug !== activeOrg?.slug) {
-      router.replace(`/${slug}/settings`);
+      router.replace(`/${slug}/settings/general`);
     }
   };
 

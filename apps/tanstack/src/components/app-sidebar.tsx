@@ -21,9 +21,9 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
       title: "Settings",
       icon: Settings,
       items: [
-        { title: "General", to: `/${orgSlug}/settings` },
-        { title: "Members", to: `/${orgSlug}/members` },
-        { title: "Billing", to: `/${orgSlug}/billing` },
+        { title: "General", to: `/${orgSlug}/settings/general` },
+        { title: "Members", to: `/${orgSlug}/settings/members` },
+        { title: "Billing", to: `/${orgSlug}/settings/billing` },
       ],
     },
   ];

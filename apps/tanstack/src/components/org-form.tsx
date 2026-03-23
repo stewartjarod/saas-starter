@@ -49,7 +49,7 @@ export function OrgForm() {
 
     if (slug !== activeOrg?.slug) {
       navigate({
-        to: "/$orgSlug/settings",
+        to: "/$orgSlug/settings/general",
         params: { orgSlug: slug },
         replace: true,
       });
