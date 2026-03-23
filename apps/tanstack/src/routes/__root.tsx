@@ -7,6 +7,7 @@ import {
 import appCss from "@workspace/ui/globals.css?url";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "tanstack-theme-kit";
+import { PostHogProvider } from "../components/posthog-provider";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -36,7 +37,9 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-      <Outlet />
+      <PostHogProvider>
+        <Outlet />
+      </PostHogProvider>
     </ThemeProvider>
   );
 }
