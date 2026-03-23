@@ -31,7 +31,7 @@ export function SignupForm() {
       return;
     }
 
-    router.push("/onboarding");
+    router.push(`/verify-email?email=${encodeURIComponent(email)}`);
   };
 
   return (

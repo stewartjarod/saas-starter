@@ -15,6 +15,27 @@ const stripeClient = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "pg", schema }),
+  emailVerification: {
+    sendOnSignUp: true,
+    autoSignInAfterVerification: true,
+    async sendVerificationEmail({ user, url }) {
+      const fromEmail = process.env.EMAIL_FROM ?? "noreply@example.com";
+      const fromName = process.env.EMAIL_FROM_NAME ?? "SaaS Starter";
+
+      const { getEmail } = await import(/* @vite-ignore */ "@workspace/email");
+      const email = await getEmail();
+      email.send({
+        from: { email: fromEmail, name: fromName },
+        to: user.email,
+        subject: "Verify your email address",
+        html: `<p>Hi ${user.name},</p>
+<p>Please verify your email address to get started.</p>
+<p><a href="${url}">Verify Email</a></p>
+<p>This link expires in 1 hour. If you didn't create an account, you can safely ignore this email.</p>`,
+        tags: { type: "email-verification", userId: user.id },
+      });
+    },
+  },
   emailAndPassword: {
     enabled: true,
     async sendResetPassword({ user, url }) {

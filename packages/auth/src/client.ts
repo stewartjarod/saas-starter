@@ -19,6 +19,7 @@ export const {
   signIn,
   signUp,
   signOut,
+  sendVerificationEmail,
   useSession,
   organization,
   useListOrganizations,

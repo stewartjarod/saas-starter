@@ -28,7 +28,7 @@ export function SignupForm() {
       return;
     }
 
-    navigate({ to: "/onboarding" });
+    navigate({ to: "/verify-email", search: { email } });
   };
 
   return (
