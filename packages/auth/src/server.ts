@@ -79,6 +79,25 @@ export const auth = betterAuth({
             priceId: process.env.STRIPE_PRO_PRICE_ID ?? "price_pro",
           },
         ],
+        authorizeReference: async ({ user, referenceId, action }, ctx) => {
+          const member = await ctx.context.adapter.findOne({
+            model: "member",
+            where: [
+              { field: "organizationId", value: referenceId },
+              { field: "userId", value: user.id },
+            ],
+          });
+          if (!member) {
+            return false;
+          }
+          if (
+            action === "upgrade-subscription" ||
+            action === "cancel-subscription"
+          ) {
+            return member.role === "owner" || member.role === "admin";
+          }
+          return true;
+        },
         organization: {
           enabled: true,
         },
