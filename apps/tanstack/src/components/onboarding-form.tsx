@@ -58,14 +58,14 @@ export function OnboardingForm() {
 
     toast.success("Workspace created!");
     navigate({
-      to: "/$orgSlug/dashboard",
+      to: "/$orgSlug",
       params: { orgSlug: orgSlug as string },
     });
   };
 
   const handleSkipInvite = () => {
     navigate({
-      to: "/$orgSlug/dashboard",
+      to: "/$orgSlug",
       params: { orgSlug: orgSlug as string },
     });
   };

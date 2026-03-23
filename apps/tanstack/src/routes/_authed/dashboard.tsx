@@ -17,7 +17,7 @@ function DashboardRedirect() {
   useEffect(() => {
     if (activeOrg?.slug) {
       navigate({
-        to: "/$orgSlug/dashboard",
+        to: "/$orgSlug",
         params: { orgSlug: activeOrg.slug },
         replace: true,
       });
@@ -27,7 +27,7 @@ function DashboardRedirect() {
     if (orgs) {
       if (orgs.length > 0) {
         navigate({
-          to: "/$orgSlug/dashboard",
+          to: "/$orgSlug",
           params: { orgSlug: orgs[0].slug },
           replace: true,
         });

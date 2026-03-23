@@ -14,13 +14,13 @@ export default function DashboardRedirect() {
 
   useEffect(() => {
     if (activeOrg?.slug) {
-      router.replace(`/${activeOrg.slug}/dashboard`);
+      router.replace(`/${activeOrg.slug}`);
       return;
     }
 
     if (orgs) {
       if (orgs.length > 0) {
-        router.replace(`/${orgs[0].slug}/dashboard`);
+        router.replace(`/${orgs[0].slug}`);
       } else {
         router.replace("/onboarding");
       }

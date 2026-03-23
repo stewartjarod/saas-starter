@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSession } from "@workspace/auth/client";
 
-export const Route = createFileRoute("/_authed/$orgSlug/dashboard/settings")({
+export const Route = createFileRoute("/_authed/$orgSlug/settings")({
   component: SettingsPage,
 });
 

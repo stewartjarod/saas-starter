@@ -18,13 +18,12 @@ import { Route as AuthedAccountRouteImport } from './routes/_authed/account'
 import { Route as AuthedOrgSlugRouteImport } from './routes/_authed/$orgSlug'
 import { Route as AuthSignupRouteImport } from './routes/_auth/signup'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
+import { Route as AuthedOrgSlugIndexRouteImport } from './routes/_authed/$orgSlug/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AuthedAccountSecurityRouteImport } from './routes/_authed/account/security'
-import { Route as AuthedOrgSlugDashboardRouteImport } from './routes/_authed/$orgSlug/dashboard'
-import { Route as AuthedOrgSlugDashboardIndexRouteImport } from './routes/_authed/$orgSlug/dashboard/index'
-import { Route as AuthedOrgSlugDashboardSettingsRouteImport } from './routes/_authed/$orgSlug/dashboard/settings'
-import { Route as AuthedOrgSlugDashboardMembersRouteImport } from './routes/_authed/$orgSlug/dashboard/members'
-import { Route as AuthedOrgSlugDashboardBillingRouteImport } from './routes/_authed/$orgSlug/dashboard/billing'
+import { Route as AuthedOrgSlugSettingsRouteImport } from './routes/_authed/$orgSlug/settings'
+import { Route as AuthedOrgSlugMembersRouteImport } from './routes/_authed/$orgSlug/members'
+import { Route as AuthedOrgSlugBillingRouteImport } from './routes/_authed/$orgSlug/billing'
 
 const AuthedRoute = AuthedRouteImport.update({
   id: '/_authed',
@@ -69,6 +68,11 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthedOrgSlugIndexRoute = AuthedOrgSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthedOrgSlugRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -79,35 +83,21 @@ const AuthedAccountSecurityRoute = AuthedAccountSecurityRouteImport.update({
   path: '/security',
   getParentRoute: () => AuthedAccountRoute,
 } as any)
-const AuthedOrgSlugDashboardRoute = AuthedOrgSlugDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const AuthedOrgSlugSettingsRoute = AuthedOrgSlugSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => AuthedOrgSlugRoute,
 } as any)
-const AuthedOrgSlugDashboardIndexRoute =
-  AuthedOrgSlugDashboardIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => AuthedOrgSlugDashboardRoute,
-  } as any)
-const AuthedOrgSlugDashboardSettingsRoute =
-  AuthedOrgSlugDashboardSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => AuthedOrgSlugDashboardRoute,
-  } as any)
-const AuthedOrgSlugDashboardMembersRoute =
-  AuthedOrgSlugDashboardMembersRouteImport.update({
-    id: '/members',
-    path: '/members',
-    getParentRoute: () => AuthedOrgSlugDashboardRoute,
-  } as any)
-const AuthedOrgSlugDashboardBillingRoute =
-  AuthedOrgSlugDashboardBillingRouteImport.update({
-    id: '/billing',
-    path: '/billing',
-    getParentRoute: () => AuthedOrgSlugDashboardRoute,
-  } as any)
+const AuthedOrgSlugMembersRoute = AuthedOrgSlugMembersRouteImport.update({
+  id: '/members',
+  path: '/members',
+  getParentRoute: () => AuthedOrgSlugRoute,
+} as any)
+const AuthedOrgSlugBillingRoute = AuthedOrgSlugBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => AuthedOrgSlugRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,28 +107,26 @@ export interface FileRoutesByFullPath {
   '/account': typeof AuthedAccountRouteWithChildren
   '/dashboard': typeof AuthedDashboardRoute
   '/onboarding': typeof AuthedOnboardingRoute
-  '/$orgSlug/dashboard': typeof AuthedOrgSlugDashboardRouteWithChildren
+  '/$orgSlug/billing': typeof AuthedOrgSlugBillingRoute
+  '/$orgSlug/members': typeof AuthedOrgSlugMembersRoute
+  '/$orgSlug/settings': typeof AuthedOrgSlugSettingsRoute
   '/account/security': typeof AuthedAccountSecurityRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/$orgSlug/dashboard/billing': typeof AuthedOrgSlugDashboardBillingRoute
-  '/$orgSlug/dashboard/members': typeof AuthedOrgSlugDashboardMembersRoute
-  '/$orgSlug/dashboard/settings': typeof AuthedOrgSlugDashboardSettingsRoute
-  '/$orgSlug/dashboard/': typeof AuthedOrgSlugDashboardIndexRoute
+  '/$orgSlug/': typeof AuthedOrgSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof AuthLoginRoute
   '/signup': typeof AuthSignupRoute
-  '/$orgSlug': typeof AuthedOrgSlugRouteWithChildren
   '/account': typeof AuthedAccountRouteWithChildren
   '/dashboard': typeof AuthedDashboardRoute
   '/onboarding': typeof AuthedOnboardingRoute
+  '/$orgSlug/billing': typeof AuthedOrgSlugBillingRoute
+  '/$orgSlug/members': typeof AuthedOrgSlugMembersRoute
+  '/$orgSlug/settings': typeof AuthedOrgSlugSettingsRoute
   '/account/security': typeof AuthedAccountSecurityRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/$orgSlug/dashboard/billing': typeof AuthedOrgSlugDashboardBillingRoute
-  '/$orgSlug/dashboard/members': typeof AuthedOrgSlugDashboardMembersRoute
-  '/$orgSlug/dashboard/settings': typeof AuthedOrgSlugDashboardSettingsRoute
-  '/$orgSlug/dashboard': typeof AuthedOrgSlugDashboardIndexRoute
+  '/$orgSlug': typeof AuthedOrgSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -151,13 +139,12 @@ export interface FileRoutesById {
   '/_authed/account': typeof AuthedAccountRouteWithChildren
   '/_authed/dashboard': typeof AuthedDashboardRoute
   '/_authed/onboarding': typeof AuthedOnboardingRoute
-  '/_authed/$orgSlug/dashboard': typeof AuthedOrgSlugDashboardRouteWithChildren
+  '/_authed/$orgSlug/billing': typeof AuthedOrgSlugBillingRoute
+  '/_authed/$orgSlug/members': typeof AuthedOrgSlugMembersRoute
+  '/_authed/$orgSlug/settings': typeof AuthedOrgSlugSettingsRoute
   '/_authed/account/security': typeof AuthedAccountSecurityRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
-  '/_authed/$orgSlug/dashboard/billing': typeof AuthedOrgSlugDashboardBillingRoute
-  '/_authed/$orgSlug/dashboard/members': typeof AuthedOrgSlugDashboardMembersRoute
-  '/_authed/$orgSlug/dashboard/settings': typeof AuthedOrgSlugDashboardSettingsRoute
-  '/_authed/$orgSlug/dashboard/': typeof AuthedOrgSlugDashboardIndexRoute
+  '/_authed/$orgSlug/': typeof AuthedOrgSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -169,28 +156,26 @@ export interface FileRouteTypes {
     | '/account'
     | '/dashboard'
     | '/onboarding'
-    | '/$orgSlug/dashboard'
+    | '/$orgSlug/billing'
+    | '/$orgSlug/members'
+    | '/$orgSlug/settings'
     | '/account/security'
     | '/api/auth/$'
-    | '/$orgSlug/dashboard/billing'
-    | '/$orgSlug/dashboard/members'
-    | '/$orgSlug/dashboard/settings'
-    | '/$orgSlug/dashboard/'
+    | '/$orgSlug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
     | '/signup'
-    | '/$orgSlug'
     | '/account'
     | '/dashboard'
     | '/onboarding'
+    | '/$orgSlug/billing'
+    | '/$orgSlug/members'
+    | '/$orgSlug/settings'
     | '/account/security'
     | '/api/auth/$'
-    | '/$orgSlug/dashboard/billing'
-    | '/$orgSlug/dashboard/members'
-    | '/$orgSlug/dashboard/settings'
-    | '/$orgSlug/dashboard'
+    | '/$orgSlug'
   id:
     | '__root__'
     | '/'
@@ -202,13 +187,12 @@ export interface FileRouteTypes {
     | '/_authed/account'
     | '/_authed/dashboard'
     | '/_authed/onboarding'
-    | '/_authed/$orgSlug/dashboard'
+    | '/_authed/$orgSlug/billing'
+    | '/_authed/$orgSlug/members'
+    | '/_authed/$orgSlug/settings'
     | '/_authed/account/security'
     | '/api/auth/$'
-    | '/_authed/$orgSlug/dashboard/billing'
-    | '/_authed/$orgSlug/dashboard/members'
-    | '/_authed/$orgSlug/dashboard/settings'
-    | '/_authed/$orgSlug/dashboard/'
+    | '/_authed/$orgSlug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -283,6 +267,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_authed/$orgSlug/': {
+      id: '/_authed/$orgSlug/'
+      path: '/'
+      fullPath: '/$orgSlug/'
+      preLoaderRoute: typeof AuthedOrgSlugIndexRouteImport
+      parentRoute: typeof AuthedOrgSlugRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -297,40 +288,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthedAccountSecurityRouteImport
       parentRoute: typeof AuthedAccountRoute
     }
-    '/_authed/$orgSlug/dashboard': {
-      id: '/_authed/$orgSlug/dashboard'
-      path: '/dashboard'
-      fullPath: '/$orgSlug/dashboard'
-      preLoaderRoute: typeof AuthedOrgSlugDashboardRouteImport
+    '/_authed/$orgSlug/settings': {
+      id: '/_authed/$orgSlug/settings'
+      path: '/settings'
+      fullPath: '/$orgSlug/settings'
+      preLoaderRoute: typeof AuthedOrgSlugSettingsRouteImport
       parentRoute: typeof AuthedOrgSlugRoute
     }
-    '/_authed/$orgSlug/dashboard/': {
-      id: '/_authed/$orgSlug/dashboard/'
-      path: '/'
-      fullPath: '/$orgSlug/dashboard/'
-      preLoaderRoute: typeof AuthedOrgSlugDashboardIndexRouteImport
-      parentRoute: typeof AuthedOrgSlugDashboardRoute
-    }
-    '/_authed/$orgSlug/dashboard/settings': {
-      id: '/_authed/$orgSlug/dashboard/settings'
-      path: '/settings'
-      fullPath: '/$orgSlug/dashboard/settings'
-      preLoaderRoute: typeof AuthedOrgSlugDashboardSettingsRouteImport
-      parentRoute: typeof AuthedOrgSlugDashboardRoute
-    }
-    '/_authed/$orgSlug/dashboard/members': {
-      id: '/_authed/$orgSlug/dashboard/members'
+    '/_authed/$orgSlug/members': {
+      id: '/_authed/$orgSlug/members'
       path: '/members'
-      fullPath: '/$orgSlug/dashboard/members'
-      preLoaderRoute: typeof AuthedOrgSlugDashboardMembersRouteImport
-      parentRoute: typeof AuthedOrgSlugDashboardRoute
+      fullPath: '/$orgSlug/members'
+      preLoaderRoute: typeof AuthedOrgSlugMembersRouteImport
+      parentRoute: typeof AuthedOrgSlugRoute
     }
-    '/_authed/$orgSlug/dashboard/billing': {
-      id: '/_authed/$orgSlug/dashboard/billing'
+    '/_authed/$orgSlug/billing': {
+      id: '/_authed/$orgSlug/billing'
       path: '/billing'
-      fullPath: '/$orgSlug/dashboard/billing'
-      preLoaderRoute: typeof AuthedOrgSlugDashboardBillingRouteImport
-      parentRoute: typeof AuthedOrgSlugDashboardRoute
+      fullPath: '/$orgSlug/billing'
+      preLoaderRoute: typeof AuthedOrgSlugBillingRouteImport
+      parentRoute: typeof AuthedOrgSlugRoute
     }
   }
 }
@@ -347,32 +324,18 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
-interface AuthedOrgSlugDashboardRouteChildren {
-  AuthedOrgSlugDashboardBillingRoute: typeof AuthedOrgSlugDashboardBillingRoute
-  AuthedOrgSlugDashboardMembersRoute: typeof AuthedOrgSlugDashboardMembersRoute
-  AuthedOrgSlugDashboardSettingsRoute: typeof AuthedOrgSlugDashboardSettingsRoute
-  AuthedOrgSlugDashboardIndexRoute: typeof AuthedOrgSlugDashboardIndexRoute
-}
-
-const AuthedOrgSlugDashboardRouteChildren: AuthedOrgSlugDashboardRouteChildren =
-  {
-    AuthedOrgSlugDashboardBillingRoute: AuthedOrgSlugDashboardBillingRoute,
-    AuthedOrgSlugDashboardMembersRoute: AuthedOrgSlugDashboardMembersRoute,
-    AuthedOrgSlugDashboardSettingsRoute: AuthedOrgSlugDashboardSettingsRoute,
-    AuthedOrgSlugDashboardIndexRoute: AuthedOrgSlugDashboardIndexRoute,
-  }
-
-const AuthedOrgSlugDashboardRouteWithChildren =
-  AuthedOrgSlugDashboardRoute._addFileChildren(
-    AuthedOrgSlugDashboardRouteChildren,
-  )
-
 interface AuthedOrgSlugRouteChildren {
-  AuthedOrgSlugDashboardRoute: typeof AuthedOrgSlugDashboardRouteWithChildren
+  AuthedOrgSlugBillingRoute: typeof AuthedOrgSlugBillingRoute
+  AuthedOrgSlugMembersRoute: typeof AuthedOrgSlugMembersRoute
+  AuthedOrgSlugSettingsRoute: typeof AuthedOrgSlugSettingsRoute
+  AuthedOrgSlugIndexRoute: typeof AuthedOrgSlugIndexRoute
 }
 
 const AuthedOrgSlugRouteChildren: AuthedOrgSlugRouteChildren = {
-  AuthedOrgSlugDashboardRoute: AuthedOrgSlugDashboardRouteWithChildren,
+  AuthedOrgSlugBillingRoute: AuthedOrgSlugBillingRoute,
+  AuthedOrgSlugMembersRoute: AuthedOrgSlugMembersRoute,
+  AuthedOrgSlugSettingsRoute: AuthedOrgSlugSettingsRoute,
+  AuthedOrgSlugIndexRoute: AuthedOrgSlugIndexRoute,
 }
 
 const AuthedOrgSlugRouteWithChildren = AuthedOrgSlugRoute._addFileChildren(

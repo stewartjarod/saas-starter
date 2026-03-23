@@ -21,7 +21,7 @@ vi.mock("@tanstack/react-router", () => ({
   Link: ({ children, ...props }: { children: React.ReactNode; to: string }) => (
     <a href={props.to}>{children}</a>
   ),
-  useLocation: () => ({ pathname: "/acme/dashboard" }),
+  useLocation: () => ({ pathname: "/acme" }),
   useNavigate: () => vi.fn(),
   useParams: () => ({ orgSlug: "acme" }),
 }));

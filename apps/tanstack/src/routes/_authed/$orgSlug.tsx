@@ -4,7 +4,13 @@ import {
   useActiveOrganization,
   useListOrganizations,
 } from "@workspace/auth/client";
+import {
+  SidebarInset,
+  SidebarProvider,
+} from "@workspace/ui/components/sidebar";
 import { useEffect } from "react";
+import { AppSidebar } from "../../components/app-sidebar.js";
+import { SiteHeader } from "../../components/site-header.js";
 
 export const Route = createFileRoute("/_authed/$orgSlug")({
   component: OrgLayout,
@@ -26,7 +32,7 @@ function OrgLayout() {
     if (!targetOrg) {
       if (orgs.length > 0) {
         navigate({
-          to: "/$orgSlug/dashboard",
+          to: "/$orgSlug",
           params: { orgSlug: orgs[0].slug },
           replace: true,
         });
@@ -45,5 +51,15 @@ function OrgLayout() {
     return null;
   }
 
-  return <Outlet />;
+  return (
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        <SiteHeader />
+        <main className="flex-1 p-4">
+          <Outlet />
+        </main>
+      </SidebarInset>
+    </SidebarProvider>
+  );
 }

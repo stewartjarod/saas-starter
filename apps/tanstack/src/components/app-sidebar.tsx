@@ -16,10 +16,10 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const { orgSlug } = useParams({ strict: false }) as { orgSlug?: string };
 
   const navItems: NavItem[] = [
-    { title: "Dashboard", to: `/${orgSlug}/dashboard`, icon: LayoutDashboard },
-    { title: "Members", to: `/${orgSlug}/dashboard/members`, icon: Users },
-    { title: "Settings", to: `/${orgSlug}/dashboard/settings`, icon: Settings },
-    { title: "Billing", to: `/${orgSlug}/dashboard/billing`, icon: CreditCard },
+    { title: "Dashboard", to: `/${orgSlug}`, icon: LayoutDashboard },
+    { title: "Members", to: `/${orgSlug}/members`, icon: Users },
+    { title: "Settings", to: `/${orgSlug}/settings`, icon: Settings },
+    { title: "Billing", to: `/${orgSlug}/billing`, icon: CreditCard },
   ];
 
   return (

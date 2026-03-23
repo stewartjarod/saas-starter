@@ -59,11 +59,11 @@ export function OnboardingForm() {
     }
 
     toast.success("Workspace created!");
-    router.push(`/${orgSlug}/dashboard`);
+    router.push(`/${orgSlug}`);
   };
 
   const handleSkipInvite = () => {
-    router.push(`/${orgSlug}/dashboard`);
+    router.push(`/${orgSlug}`);
   };
 
   if (step === "workspace") {

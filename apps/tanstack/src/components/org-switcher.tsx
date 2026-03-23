@@ -31,7 +31,7 @@ export function OrgSwitcher() {
     const target = orgs?.find((o) => o.id === orgId);
     await organization.setActive({ organizationId: orgId });
     navigate({
-      to: "/$orgSlug/dashboard",
+      to: "/$orgSlug",
       params: { orgSlug: target?.slug ?? orgId },
     });
   };

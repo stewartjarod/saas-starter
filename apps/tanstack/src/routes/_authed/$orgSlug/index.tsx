@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/_authed/$orgSlug/dashboard/")({
+export const Route = createFileRoute("/_authed/$orgSlug/")({
   component: DashboardOverview,
 });
 

@@ -5,8 +5,14 @@ import {
   useActiveOrganization,
   useListOrganizations,
 } from "@workspace/auth/client";
+import {
+  SidebarInset,
+  SidebarProvider,
+} from "@workspace/ui/components/sidebar";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { AppSidebar } from "@/components/app-sidebar";
+import { SiteHeader } from "@/components/site-header";
 
 export default function OrgLayout({ children }: { children: React.ReactNode }) {
   const { orgSlug } = useParams<{ orgSlug: string }>();
@@ -23,7 +29,7 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
 
     if (!targetOrg) {
       if (orgs.length > 0) {
-        router.replace(`/${orgs[0].slug}/dashboard`);
+        router.replace(`/${orgs[0].slug}`);
       } else {
         router.replace("/onboarding");
       }
@@ -39,5 +45,13 @@ export default function OrgLayout({ children }: { children: React.ReactNode }) {
     return null;
   }
 
-  return children;
+  return (
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        <SiteHeader />
+        <main className="flex-1 p-4">{children}</main>
+      </SidebarInset>
+    </SidebarProvider>
+  );
 }

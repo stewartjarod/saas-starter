@@ -20,18 +20,18 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const navItems: NavItem[] = [
     {
       title: "Dashboard",
-      href: `/${orgSlug}/dashboard`,
+      href: `/${orgSlug}`,
       icon: LayoutDashboard,
     },
-    { title: "Members", href: `/${orgSlug}/dashboard/members`, icon: Users },
+    { title: "Members", href: `/${orgSlug}/members`, icon: Users },
     {
       title: "Settings",
-      href: `/${orgSlug}/dashboard/settings`,
+      href: `/${orgSlug}/settings`,
       icon: Settings,
     },
     {
       title: "Billing",
-      href: `/${orgSlug}/dashboard/billing`,
+      href: `/${orgSlug}/billing`,
       icon: CreditCard,
     },
   ];

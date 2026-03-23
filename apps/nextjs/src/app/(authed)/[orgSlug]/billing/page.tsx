@@ -1,22 +1,20 @@
-import { createFileRoute } from "@tanstack/react-router";
+"use client";
+
 import { authClient, useActiveOrganization } from "@workspace/auth/client";
 import { Button } from "@workspace/ui/components/button";
+import { useParams } from "next/navigation";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/_authed/$orgSlug/dashboard/billing")({
-  component: BillingPage,
-});
-
-function BillingPage() {
+export default function BillingPage() {
   const { data: activeOrg } = useActiveOrganization();
-  const { orgSlug } = Route.useParams();
+  const { orgSlug } = useParams<{ orgSlug: string }>();
 
   const handleUpgrade = async () => {
     const { error } = await authClient.subscription.upgrade({
       plan: "pro",
       referenceId: activeOrg?.id ?? "",
-      successUrl: `${window.location.origin}/${orgSlug}/dashboard/billing`,
-      cancelUrl: `${window.location.origin}/${orgSlug}/dashboard/billing`,
+      successUrl: `${window.location.origin}/${orgSlug}/billing`,
+      cancelUrl: `${window.location.origin}/${orgSlug}/billing`,
     });
 
     if (error) {
