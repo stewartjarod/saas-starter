@@ -4,6 +4,7 @@ import {
   Outlet,
   Scripts,
 } from "@tanstack/react-router";
+import { TanStackDevtools } from "@tanstack/react-devtools";
 import appCss from "@workspace/ui/globals.css?url";
 import { Toaster } from "sonner";
 import { ThemeProvider } from "tanstack-theme-kit";
@@ -39,6 +40,7 @@ function RootComponent() {
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <PostHogProvider>
         <Outlet />
+        <TanStackDevtools position="bottom-right" />
       </PostHogProvider>
     </ThemeProvider>
   );
