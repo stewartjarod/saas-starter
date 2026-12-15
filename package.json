@@ -35,5 +35,22 @@
     "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
       "bun x ultracite fix"
     ]
+  },
+  "overrides": {
+    "@better-auth/core": {
+      "zod": "^4.6.7"
+    },
+    "@better-auth/passkey": {
+      "zod": "^4.6.7"
+    },
+    "@better-auth/stripe": {
+      "zod": "^4.6.7"
+    },
+    "better-auth": {
+      "zod": "^4.6.7"
+    },
+    "@wraps.dev/email": {
+      "zod": "^4.6.7"
+    }
   }
 }
